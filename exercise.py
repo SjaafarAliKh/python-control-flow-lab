@@ -57,7 +57,7 @@ def check_letter():
 # Call the function
 check_letter()
 
-print("--------------------")
+print("---------------------")
 print("---- Ex 2 ----")
 
 # Exercise 2: Old enough to vote?
