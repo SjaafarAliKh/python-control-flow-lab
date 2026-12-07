@@ -1,3 +1,5 @@
+#                                  -{** Python Control Flow Lab **}-
+
 print("---- Ex 0 ----")
 # Exercise 0: Example
 #
@@ -22,7 +24,7 @@ def print_greeting():
 # Call the function
 print_greeting()
 
-print("--------------------")
+print("-------------------------------------")
 print("---- Ex 1 ----")
 
 # Exercise 1: Vowel or Consonant
@@ -44,10 +46,14 @@ print("---- Ex 1 ----")
 
 vowels = {"a", "e", "i", "o", "u"}
 
-inputi = input(" Enter a letter (a-z or A-Z) and determine its type: ").lower()
-
 
 def check_letter():
+    inputi = input(" Enter a letter (a-z or A-Z): ").strip().lower()
+
+    if len(inputi) != 1 or not inputi.isalpha():
+        print("Invalid input: please enter a single letter (a-z or A-Z).")
+        return
+
     if inputi in vowels:
         print("The letter %s is a vowel." % (inputi))
     else:
@@ -57,7 +63,7 @@ def check_letter():
 # Call the function
 check_letter()
 
-print("---------------------")
+print("-------------------------------------")
 print("---- Ex 2 ----")
 
 # Exercise 2: Old enough to vote?
@@ -81,11 +87,14 @@ voting_age = 21
 
 def check_voting_eligibility():
     age_input = input("Please enter your age: ")
+
+    if not age_input.isdigit():
+        print("Invalid input: please enter a whole number.")
+        return
+
     age = int(age_input)
 
-    if age < 0:
-        print("Invalid input: age cannot be negative.")
-    elif age < voting_age:
+    if age < voting_age:
         print(
             "you are not eligible to vote because your age %d < %d." % (age, voting_age)
         )
@@ -96,7 +105,7 @@ def check_voting_eligibility():
 # Call the function
 check_voting_eligibility()
 
-print("--------------------")
+print("-------------------------------------")
 print("---- Ex 3 ----")
 
 # Exercise 3: Calculate Dog Years
@@ -119,15 +128,19 @@ print("---- Ex 3 ----")
 
 
 def calculate_dog_years():
-    dog_age = int(input("Input a dog's age: "))
-    if dog_age < 0:
-        print("Invalid input. Age cannot be negative.")
-    elif dog_age <= 2:
+    dog_age_input = input("Input a dog's age: ")
+
+    if not dog_age_input.isdigit():
+        print("Invalid input: please enter a whole number.")
+        return
+
+    dog_age = int(dog_age_input)
+
+    if dog_age <= 2:
         dog_years = dog_age * 10
-        print("The dog's age in dog years is %d." % (dog_years))
     else:
         dog_years = 20 + (dog_age - 2) * 7
-    
+
     print("The dog's age in dog years is %d." % (dog_years))
 
 
@@ -135,7 +148,7 @@ def calculate_dog_years():
 calculate_dog_years()
 
 
-print("--------------------")
+print("-------------------------------------")
 print("---- Ex 4 ----")
 
 # Exercise 4: Weather Advice
@@ -155,18 +168,114 @@ print("---- Ex 4 ----")
 # - Use logical operators (`AND`, `OR`, `NOT`) in your if statements to handle multiple conditions.
 
 
-
 def weather_advice():
     cold_input = input("Is it cold? (yes/no): ").lower()
     raining_input = input("Is it raining? (yes/no): ").lower()
-    
+
     if cold_input == "yes" and raining_input == "yes":
-        print ("Wear a waterproof coat.")
+        print("Wear a waterproof coat.")
     elif cold_input == "yes" and not raining_input == "yes":
-        print ("Carry an umbrella.")
+        print("Wear a warm coat.")
+    elif not cold_input == "yes" and raining_input == "yes":
+        print("Carry an umbrella.")
     else:
-        print ("Wear light clothing.")
-   
+        print("Wear light clothing.")
+
 
 # Call the function
 weather_advice()
+
+
+print("--------Level Up Exs------------")
+print("---- Ex 5 ----")
+
+
+# Exercise 5: What's the Season?
+#
+# Write a Python function named `determine_season` that figures out the season based on the entered date.
+#
+# Requirements:
+# - The function should first prompt the user to enter the month (as three characters): "Enter the month of the year (Jan - Dec):"
+# - Then, the function should prompt the user to enter the day of the month: "Enter the day of the month:"
+# - Determine the current season based on the date:
+#      - Dec 21 - Mar 19: Winter
+#      - Mar 20 - Jun 20: Spring
+#      - Jun 21 - Sep 21: Summer
+#      - Sep 22 - Dec 20: Fall
+# - Print the season for the entered date in the format: "<Mmm> <dd> is in <season>."
+#
+# Hints:
+# - Use 'in' to check if a string is in a list or tuple.
+# - Adjust the season based on the day of the month when needed.
+# - Ensure to validate input formats and handle unexpected inputs gracefully.
+
+
+def determine_season():
+    months = (
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr",
+        "May",
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep",
+        "Oct",
+        "Nov",
+        "Dec",
+    )
+
+    month_input = (
+        input("Enter the month of the year (Jan - Dec): ").strip().capitalize()
+    )
+    day_input = input("Enter the day of the month: ").strip()
+
+    # --- Validate month ---
+    if month_input not in months:
+        print("Invalid input: month must be Jan, Feb, ..., Dec.")
+        return
+
+    # --- Validate day ---
+    if not day_input.isdigit():
+        print("Invalid input: day must be a whole number.")
+        return
+    day = int(day_input)
+
+    # Days per month (non-leap year; good enough for this exercise)
+    days_in_month = {
+        "Jan": 31,
+        "Feb": 28,
+        "Mar": 31,
+        "Apr": 30,
+        "May": 31,
+        "Jun": 30,
+        "Jul": 31,
+        "Aug": 31,
+        "Sep": 30,
+        "Oct": 31,
+        "Nov": 30,
+        "Dec": 31,
+    }
+    if day < 1 or day > days_in_month[month_input]:
+        print("Invalid input: day is out of range for that month.")
+        return
+
+    # --- Determine season ---
+    month_num = months.index(month_input) + 1  # Jan=1 ... Dec=12
+    md = (month_num, day)  # comparable (month, day) tuple
+
+    if md >= (12, 21) or md <= (3, 19):
+        season = "Winter"
+    elif md <= (6, 20):
+        season = "Spring"
+    elif md <= (9, 21):
+        season = "Summer"
+    else:
+        season = "Fall"
+
+    print("%s %02d is in %s." % (month_input, day, season))
+
+
+# Call the function
+determine_season()
